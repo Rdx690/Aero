@@ -131,3 +131,20 @@ APK output: `app/build/outputs/apk/release/app-release.apk`
   Customized with ❤️ by <b>SourajitVFX</b><br>
   Based on the original Aero project by Kartik Sharma (SparkedIX)
 </p>
+
+
+## 💬 Aero Chat — AI + Community
+
+Aero now includes a dedicated Chat screen with two modes:
+
+- **AI Chat:** text conversations through the Gemini `gemini-2.5-flash` API using the API key already stored in Aero Settings. The latest conversation turns are stored locally on the phone.
+- **Community:** a shared authenticated room for Aero users, backed by Supabase. Messages are polled every five seconds.
+
+### Enable Community Chat
+1. Create a free project at https://supabase.com.
+2. Run [supabase/aero_chat.sql](supabase/aero_chat.sql) in the Supabase SQL Editor.
+3. Copy the Project URL and anon/publishable key from Project Settings → API.
+4. Open Aero → Chat → Community. Save the Project URL and anon key, then Sign Up or Log In.
+5. If email confirmation is enabled, confirm your email before logging in.
+
+**Security:** Never put a Supabase service-role key in the Android app. The SQL uses Row Level Security so authenticated users can read the shared room and insert messages only as their own account. Community chat is a shared room, not private one-to-one messaging. It currently refreshes by polling rather than a realtime socket.
