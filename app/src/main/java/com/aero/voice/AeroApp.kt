@@ -10,7 +10,8 @@ class AeroApp : Application() {
     override fun onCreate() {
         super.onCreate()
         instance = this
-        Theme.apply(this)\n        AeroUpdateScheduler.schedule(this)
+        Theme.apply(this)
+        AeroUpdateScheduler.schedule(this)
 
         // Track whether the main app UI is actually visible. A transparent
         // activity (AssistantProxyActivity) does NOT stop MainActivity, so this
