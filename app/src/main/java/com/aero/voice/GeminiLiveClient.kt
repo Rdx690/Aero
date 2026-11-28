@@ -128,7 +128,7 @@ class GeminiLiveClient(
                     })
                 })
                 put("systemInstruction", JSONObject().apply {
-                    put("parts", JSONArray().put(JSONObject().put("text", "$systemInstruction\n\n$INTERNET_INSTRUCTIONS")))
+                    put("parts", JSONArray().put(JSONObject().put("text", "$systemInstruction\n\n$INTERNET_INSTRUCTIONS\n\nVOICE STYLE: Speak in a natural, warm, soft, youthful feminine voice. Sound like a relaxed real conversational partner, not a narrator or robotic assistant. Use gentle natural pauses, varied intonation, friendly emotion, and a light Indian English/Hinglish conversational accent when speaking Hindi or Hinglish. Avoid exaggerated sweetness, sing-song delivery, and overly formal pronunciation. Keep replies conversational and responsive.")))
                 })
                 put("tools", buildTools())
                 put("realtimeInputConfig", JSONObject().apply {
