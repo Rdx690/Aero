@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Single settings button -->
+    <Button\n        android:id="@+id/chatButton"\n        android:layout_width="wrap_content"\n        android:layout_height="48dp"\n        android:layout_gravity="top|start"\n        android:layout_margin="24dp"\n        android:text="CHAT"\n        android:textColor="@color/text_dark"\n        android:backgroundTint="@color/bg_circle"\n        android:elevation="6dp" />\n\n    <!-- Single settings button -->
     <ImageView
         android:id="@+id/settingsButton"
         android:layout_width="64dp"
