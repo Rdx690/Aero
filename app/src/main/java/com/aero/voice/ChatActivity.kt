@@ -35,6 +35,7 @@ class ChatActivity : AppCompatActivity() {
     private lateinit var email: EditText
     private lateinit var password: EditText
     private lateinit var displayName: EditText
+    private lateinit var authRow: LinearLayout
     private var accessToken: String? = null
     private var userId: String? = null
     private var communityMode = false
@@ -89,7 +90,7 @@ class ChatActivity : AppCompatActivity() {
         config.addView(supabaseUrl); config.addView(supabaseKey)
         config.addView(email); config.addView(password); config.addView(displayName)
         root.addView(config)
-        val authRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        authRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         authRow.addView(action("SAVE CONFIG") { saveConfig() }, LinearLayout.LayoutParams(0, dp(44), 1f))
         authRow.addView(action("SIGN UP") { auth(true) }, LinearLayout.LayoutParams(0, dp(44), 1f))
         authRow.addView(action("LOG IN") { auth(false) }, LinearLayout.LayoutParams(0, dp(44), 1f))
@@ -104,6 +105,8 @@ class ChatActivity : AppCompatActivity() {
         sendRow.addView(action("SEND") { sendMessage() }, LinearLayout.LayoutParams(dp(82), dp(52)))
         root.addView(sendRow)
         setContentView(root)
+        val savedHistory = getSharedPreferences("aero_chat", MODE_PRIVATE).getString("ai_history", null)
+        if (!savedHistory.isNullOrBlank()) try { val saved = JSONArray(savedHistory); for (i in 0 until saved.length()) history.put(saved.getJSONObject(i)) } catch (_: Exception) { }
         loadConfig()
         showMode(false)
     }
@@ -134,6 +137,7 @@ class ChatActivity : AppCompatActivity() {
             addBubble("Aero", "Hey ${Prefs.userName(this).ifBlank { "there" }}! Main Aero hoon. Kya help karun?", false)
         }
         val show = if (community) View.VISIBLE else View.GONE
+        authRow.visibility = show
         supabaseUrl.visibility = show; supabaseKey.visibility = show
         email.visibility = show; password.visibility = show; displayName.visibility = show
     }
@@ -217,6 +221,7 @@ class ChatActivity : AppCompatActivity() {
                     history.put(JSONObject().put("role", "user").put("parts", JSONArray().put(JSONObject().put("text", text))))
                     history.put(JSONObject().put("role", "model").put("parts", JSONArray().put(JSONObject().put("text", answer))))
                     while (history.length() > 20) history.remove(0)
+                    getSharedPreferences("aero_chat", MODE_PRIVATE).edit().putString("ai_history", history.toString()).apply()
                     runOnUiThread { addBubble("Aero", answer, false); status.text = "Ready" }
                 }
             } catch (e: Exception) { runOnUiThread { addBubble("Aero", "Error: ${e.message}", false); status.text = "Request failed" } }
@@ -236,7 +241,7 @@ class ChatActivity : AppCompatActivity() {
                     .addHeader("Content-Type", "application/json").addHeader("Prefer", "return=minimal")
                     .post(body.toString().toRequestBody(jsonType)).build()
                 http.newCall(req).execute().use { if (!it.isSuccessful) throw IllegalStateException(it.body?.string().orEmpty().take(250)) }
-                runOnUiThread { addBubble("You", text, true); status.text = "Message sent" }
+                runOnUiThread { status.text = "Message sent • syncing..."; loadCommunity() }
             } catch (e: Exception) { runOnUiThread { status.text = "Send failed: ${e.message}" } }
         }.start()
     }
@@ -273,9 +278,8 @@ class ChatActivity : AppCompatActivity() {
             setPadding(dp(14), dp(10), dp(14), dp(10))
             setBackgroundColor(if (mine) Color.rgb(30, 91, 168) else Color.rgb(31, 39, 62))
             gravity = if (mine) Gravity.END else Gravity.START
-            this.tag = tag
         }
-        val row = LinearLayout(this).apply { gravity = if (mine) Gravity.END else Gravity.START; setPadding(0, dp(4), 0, dp(4)) }
+        val row = LinearLayout(this).apply { gravity = if (mine) Gravity.END else Gravity.START; setPadding(0, dp(4), 0, dp(4)); this.tag = tag }
         row.addView(bubble, LinearLayout.LayoutParams(-2, -2).apply { width = (resources.displayMetrics.widthPixels * .78f).toInt() })
         messages.addView(row)
     }
