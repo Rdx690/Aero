@@ -12,7 +12,18 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <Button\n        android:id="@+id/chatButton"\n        android:layout_width="wrap_content"\n        android:layout_height="48dp"\n        android:layout_gravity="top|start"\n        android:layout_margin="24dp"\n        android:text="CHAT"\n        android:textColor="@color/text_dark"\n        android:backgroundTint="@color/bg_circle"\n        android:elevation="6dp" />\n\n    <!-- Single settings button -->
+    <Button
+        android:id="@+id/chatButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="24dp"
+        android:text="CHAT"
+        android:textColor="@color/text_dark"
+        android:backgroundTint="@color/bg_circle"
+        android:elevation="6dp" />
+
+    <!-- Single settings button -->
     <ImageView
         android:id="@+id/settingsButton"
         android:layout_width="64dp"
