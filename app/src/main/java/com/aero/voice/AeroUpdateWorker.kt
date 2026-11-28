@@ -32,7 +32,7 @@ class AeroUpdateWorker(appContext: Context, params: WorkerParameters) :
                 JSONObject(response.body?.string() ?: return Result.retry())
             }
             val tag = json.optString("tag_name")
-            val latestCode = Regex("""v1\\.0\\.(\\d+)""").find(tag)
+            val latestCode = Regex("""v1\.0\.(\d+)""").find(tag)
                 ?.groupValues?.getOrNull(1)?.toIntOrNull() ?: return Result.success()
             val currentCode = if (Build.VERSION.SDK_INT >= 28) {
                 applicationContext.packageManager.getPackageInfo(
@@ -83,7 +83,7 @@ class AeroUpdateWorker(appContext: Context, params: WorkerParameters) :
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle("Aero update available")
             .setContentText("Version $tag is ready. Tap Update to download it.")
             .setAutoCancel(true)
