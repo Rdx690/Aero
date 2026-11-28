@@ -1,24 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img" aria-labelledby="title desc">
-  <title id="title">Aero by SourajitVFX</title>
-  <desc id="desc">A futuristic cyan and violet orbital A symbol with Aero wordmark.</desc>
-  <defs>
-    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#29dfff"/><stop offset="1" stop-color="#a855f7"/>
-    </linearGradient>
-    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00d9ff"/><stop offset=".55" stop-color="#287cff"/><stop offset="1" stop-color="#c026ff"/>
-    </linearGradient>
-    <radialGradient id="bg"><stop offset="0" stop-color="#101c43"/><stop offset="1" stop-color="#030611"/></radialGradient>
-    <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <rect width="720" height="720" rx="72" fill="url(#bg)"/>
-  <circle cx="360" cy="300" r="220" fill="none" stroke="#142d69" stroke-width="2"/>
-  <circle cx="360" cy="300" r="195" fill="none" stroke="#173d82" stroke-width="3" stroke-dasharray="28 18"/>
-  <path d="M170 405 350 115 540 405 458 405 350 235 252 405Z" fill="url(#metal)" stroke="#e9fbff" stroke-width="5" filter="url(#glow)"/>
-  <path d="M145 355 C250 475 470 465 575 250" fill="none" stroke="url(#orbit)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
-  <path d="M145 355 C270 420 470 390 575 250" fill="none" stroke="#e9fbff" stroke-width="2" opacity=".85"/>
-  <path d="M360 255 372 287 404 300 372 313 360 345 348 313 316 300 348 287Z" fill="#a5f3fc" filter="url(#glow)"/>
-  <text x="360" y="555" fill="url(#metal)" font-family="Arial,sans-serif" font-size="104" font-weight="800" letter-spacing="8" text-anchor="middle">AERO</text>
-  <path d="M110 590H250M470 590H610" stroke="url(#orbit)" stroke-width="3"/>
-  <text x="360" y="625" fill="#e5f5ff" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="7" text-anchor="middle">BY SOURAJITVFX</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+<title id="title">AERO by SOURAJITVFX</title><desc id="desc">Crowned futuristic A with a cyan violet orbit and AERO wordmark on a starry night sky.</desc>
+<defs>
+ <radialGradient id="bg"><stop stop-color="#071a45"/><stop offset=".58" stop-color="#03091d"/><stop offset="1" stop-color="#01030c"/></radialGradient>
+ <linearGradient id="ice" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#bdeaff"/><stop offset=".72" stop-color="#168cff"/><stop offset="1" stop-color="#18e6ff"/></linearGradient>
+ <linearGradient id="orbit" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#12eaff"/><stop offset=".5" stop-color="#167cff"/><stop offset=".78" stop-color="#8b38ff"/><stop offset="1" stop-color="#20efff"/></linearGradient>
+ <linearGradient id="type" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d6eaff"/><stop offset="1" stop-color="#649cff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="1200" rx="80" fill="url(#bg)"/>
+<g fill="#5abaff" opacity=".8"><circle cx="90" cy="330" r="3"/><circle cx="210" cy="180" r="3"/><circle cx="1010" cy="160" r="3"/><circle cx="1080" cy="410" r="3"/><circle cx="170" cy="850" r="3"/><circle cx="980" cy="900" r="3"/><circle cx="570" cy="110" r="2"/><circle cx="760" cy="250" r="2"/></g>
+<circle cx="600" cy="485" r="470" fill="none" stroke="#153a85" stroke-width="3" opacity=".7"/>
+<circle cx="600" cy="485" r="445" fill="none" stroke="url(#orbit)" stroke-width="5" opacity=".75"/>
+<g filter="url(#glow)" fill="url(#ice)" stroke="#e6fbff" stroke-width="5">
+ <path d="M600 78 L628 142 L690 184 L760 143 L733 216 L674 245 L600 226 L526 245 L467 216 L440 143 L510 184 L572 142 Z"/>
+ <path d="M600 120 L616 165 L600 190 L584 165 Z" fill="#13dfff" stroke="none"/>
+</g>
+<path d="M355 725 L600 285 L845 725 L744 725 L600 465 L456 725 Z" fill="url(#ice)" stroke="#eafaff" stroke-width="5" filter="url(#glow)"/>
+<path d="M250 330 C330 390 410 420 500 430 L445 500 C365 475 300 420 250 330Z" fill="#13d9ff"/>
+<path d="M290 465 L445 520 L420 550 L315 530Z" fill="#078dff"/>
+<path d="M325 570 L410 590 L395 612 L350 605Z" fill="#12dfff"/>
+<path d="M275 690 C415 845 755 790 965 485" fill="none" stroke="url(#orbit)" stroke-width="24" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M275 690 C415 845 755 790 965 485" fill="none" stroke="#e8fcff" stroke-width="3" opacity=".85"/>
+<path d="M600 505 L620 548 L665 565 L620 582 L600 628 L580 582 L535 565 L580 548Z" fill="#12eaff" filter="url(#glow)"/>
+<text x="600" y="950" fill="url(#type)" font-family="Arial,sans-serif" font-size="205" font-weight="800" letter-spacing="8" text-anchor="middle">AERO</text>
+<path d="M135 1005 H300 M900 1005 H1065" stroke="url(#orbit)" stroke-width="5"/>
+<text x="600" y="1030" fill="#eaf5ff" font-family="Arial,sans-serif" font-size="46" letter-spacing="13" text-anchor="middle">BY <tspan fill="#12dfff">SOURAJIT</tspan><tspan fill="#b24dff">VFX</tspan></text>
+<path d="M340 1090 H860" stroke="url(#orbit)" stroke-width="5" filter="url(#glow)"/>
+<path d="M600 1064 L616 1090 L600 1118 L584 1090Z" fill="#10dfff" filter="url(#glow)"/>
 </svg>
