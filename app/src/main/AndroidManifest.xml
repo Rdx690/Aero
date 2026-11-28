@@ -123,6 +123,16 @@
             android:turnScreenOn="true" />
 
         <receiver
+            android:name=".AeroUpdateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.aero.voice.UPDATE_DOWNLOAD" />
+                <action android:name="com.aero.voice.UPDATE_INSTALL" />
+                <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
             android:name=".ReminderAlarmReceiver"
             android:exported="true">
             <intent-filter>
