@@ -220,7 +220,7 @@ class ChatActivity : AppCompatActivity() {
                     .put("contents", contents)
                     .put("generationConfig", JSONObject().put("temperature", 0.7).put("maxOutputTokens", 1200))
                 val req = Request.Builder()
-                    .url("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$key")
+                    .url("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$key")
                     .post(payload.toString().toRequestBody(jsonType)).build()
                 http.newCall(req).execute().use { response ->
                     val raw = response.body?.string().orEmpty()
