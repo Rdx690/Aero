@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img" aria-labelledby="title desc">
+  <title id="title">Aero by SourajitVFX</title>
+  <desc id="desc">A futuristic cyan and violet orbital A symbol with Aero wordmark.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#29dfff"/><stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00d9ff"/><stop offset=".55" stop-color="#287cff"/><stop offset="1" stop-color="#c026ff"/>
+    </linearGradient>
+    <radialGradient id="bg"><stop offset="0" stop-color="#101c43"/><stop offset="1" stop-color="#030611"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="720" height="720" rx="72" fill="url(#bg)"/>
+  <circle cx="360" cy="300" r="220" fill="none" stroke="#142d69" stroke-width="2"/>
+  <circle cx="360" cy="300" r="195" fill="none" stroke="#173d82" stroke-width="3" stroke-dasharray="28 18"/>
+  <path d="M170 405 350 115 540 405 458 405 350 235 252 405Z" fill="url(#metal)" stroke="#e9fbff" stroke-width="5" filter="url(#glow)"/>
+  <path d="M145 355 C250 475 470 465 575 250" fill="none" stroke="url(#orbit)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M145 355 C270 420 470 390 575 250" fill="none" stroke="#e9fbff" stroke-width="2" opacity=".85"/>
+  <path d="M360 255 372 287 404 300 372 313 360 345 348 313 316 300 348 287Z" fill="#a5f3fc" filter="url(#glow)"/>
+  <text x="360" y="555" fill="url(#metal)" font-family="Arial,sans-serif" font-size="104" font-weight="800" letter-spacing="8" text-anchor="middle">AERO</text>
+  <path d="M110 590H250M470 590H610" stroke="url(#orbit)" stroke-width="3"/>
+  <text x="360" y="625" fill="#e5f5ff" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="7" text-anchor="middle">BY SOURAJITVFX</text>
+</svg>
