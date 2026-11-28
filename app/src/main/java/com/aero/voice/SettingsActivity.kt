@@ -25,7 +25,20 @@ import com.google.android.material.button.MaterialButton
 
 class SettingsActivity : AppCompatActivity() {
 
-    private val voices = arrayOf("Kore", "Puck", "Charon", "Fenrir", "Aoede")
+    private val voiceNames = arrayOf(
+        "Achernar", "Vindemiatrix", "Sulafat", "Despina", "Leda",
+        "Callirrhoe", "Autonoe", "Zephyr", "Aoede", "Laomedeia",
+        "Erinome", "Pulcherrima", "Gacrux", "Kore"
+    )
+    private val voiceLabels = arrayOf(
+        "Achernar — Soft female", "Vindemiatrix — Gentle female",
+        "Sulafat — Warm female", "Despina — Smooth female",
+        "Leda — Youthful female", "Callirrhoe — Easy-going female",
+        "Autonoe — Bright female", "Zephyr — Bright female",
+        "Aoede — Breezy female", "Laomedeia — Upbeat female",
+        "Erinome — Clear female", "Pulcherrima — Forward female",
+        "Gacrux — Mature female", "Kore — Firm female"
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,11 +88,11 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        voiceSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, voices).apply {
+        voiceSpinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, voiceLabels).apply {
             setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         }
         voiceSpinner.setSelection(
-            voices.indexOfFirst { it == Prefs.voice(this) }.coerceAtLeast(0)
+            voiceNames.indexOfFirst { it == Prefs.voice(this) }.coerceAtLeast(0)
         )
 
         // Mood replaces the old Model ID + System instruction sections.
@@ -114,7 +127,7 @@ class SettingsActivity : AppCompatActivity() {
                 status.text = "Please enter your Google AI Studio API key."
                 return@setOnClickListener
             }
-            val voice = voices[voiceSpinner.selectedItemPosition]
+            val voice = voiceNames[voiceSpinner.selectedItemPosition]
             Prefs.save(this, key, voice)
             status.text = "Saved."
         }
