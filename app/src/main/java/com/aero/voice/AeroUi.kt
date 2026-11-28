@@ -13,12 +13,12 @@ import android.widget.ImageButton
  */
 object AeroUi {
 
-    // ---- Theme palette (mirrors res/values/colors.xml) ----
-    val C_BG_CIRCLE = Color.WHITE             // white circle (default app action button)
-    val C_TEXT_DARK = Color.parseColor("#111318") // default icon on white
-    val C_RED = Color.parseColor("#EF4444")   // danger / off / muted
-    val C_PURPLE = Color.parseColor("#5B5BF0") // active / on (accent)
-    val C_TRANSPARENT = Color.TRANSPARENT     // no tint (overlay default)
+    // ---- Sky + white theme palette ----
+    val C_BG_CIRCLE = Color.WHITE
+    val C_TEXT_DARK = Color.parseColor("#102A3A")
+    val C_RED = Color.parseColor("#EF4444")
+    val C_PURPLE = Color.parseColor("#299DD8")
+    val C_TRANSPARENT = Color.TRANSPARENT
 
     // ---- Common sizes ----
     const val ACTION_BTN_SIZE_DP = 48
@@ -27,34 +27,30 @@ object AeroUi {
 
     /** Visual state of any button. */
     enum class State {
-        NORMAL,   // default look
-        DANGER,   // red — muted / share off / destructive
-        ACTIVE    // accent — recording / share on / highlighted
+        NORMAL,
+        DANGER,
+        ACTIVE
     }
 
     /** Colours for one state in one context (app vs overlay). */
     private data class Style(val background: Int, val icon: Int)
 
-    // App buttons: white circular background, dark icon by default.
     private val APP_STYLES = mapOf(
         State.NORMAL to Style(C_BG_CIRCLE, C_TEXT_DARK),
         State.DANGER to Style(C_RED, Color.WHITE),
         State.ACTIVE to Style(C_PURPLE, Color.WHITE)
     )
 
-    // Overlay buttons: transparent background, white icon by default.
     private val OVERLAY_STYLES = mapOf(
         State.NORMAL to Style(C_TRANSPARENT, Color.WHITE),
         State.DANGER to Style(C_RED, Color.WHITE),
         State.ACTIVE to Style(C_PURPLE, Color.WHITE)
     )
 
-    /** Applies a theme state to a main-app action button. */
     fun applyAppButton(button: ImageButton, state: State) {
         apply(button, APP_STYLES.getValue(state))
     }
 
-    /** Applies a theme state to a floating-orb overlay button. */
     fun applyOverlayButton(button: ImageButton, state: State) {
         apply(button, OVERLAY_STYLES.getValue(state))
     }
