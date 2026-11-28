@@ -18,6 +18,25 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Verify release signing secrets
+        if: github.event_name != 'pull_request'
+        env:
+          AERO_KEYSTORE_BASE64: ${{ secrets.AERO_KEYSTORE_BASE64 }}
+          AERO_STORE_PASSWORD: ${{ secrets.AERO_STORE_PASSWORD }}
+          AERO_KEY_ALIAS: ${{ secrets.AERO_KEY_ALIAS }}
+          AERO_KEY_PASSWORD: ${{ secrets.AERO_KEY_PASSWORD }}
+        run: |
+          test -n "$AERO_KEYSTORE_BASE64" || (echo "Missing AERO_KEYSTORE_BASE64 repository secret" && exit 1)
+          test -n "$AERO_STORE_PASSWORD" || (echo "Missing AERO_STORE_PASSWORD repository secret" && exit 1)
+          test -n "$AERO_KEY_ALIAS" || (echo "Missing AERO_KEY_ALIAS repository secret" && exit 1)
+          test -n "$AERO_KEY_PASSWORD" || (echo "Missing AERO_KEY_PASSWORD repository secret" && exit 1)
+          echo "$AERO_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/aero-release.jks"
+          {
+            echo "AERO_STORE_FILE=$RUNNER_TEMP/aero-release.jks"
+            echo "AERO_STORE_PASSWORD=$AERO_STORE_PASSWORD"
+            echo "AERO_KEY_ALIAS=$AERO_KEY_ALIAS"
+            echo "AERO_KEY_PASSWORD=$AERO_KEY_PASSWORD"
+          } > local.properties
       - name: Setup Android command-line tools
         uses: android-actions/setup-android@v3
         with:
@@ -25,23 +44,31 @@ jobs:
       - name: Install Android SDK components
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools" "cmake;3.22.1" "ndk;27.0.12077973"
-      - name: Build debug APK
+      - name: Build signed release APK
+        if: github.event_name != 'pull_request'
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --stacktrace
+      - name: Build debug APK for pull requests
+        if: github.event_name == 'pull_request'
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
-      - name: Upload debug APK artifact
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: aero-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: aero-apk
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-      - name: Publish GitHub release
+      - name: Publish signed GitHub release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Aero v1.0.${{ github.run_number }}
           generate_release_notes: true
-          files: app/build/outputs/apk/debug/*.apk
+          files: app/build/outputs/apk/release/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
