@@ -183,6 +183,9 @@ class MainActivity : AppCompatActivity(), GeminiLiveClient.Listener {
     private val permissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* silent */ }
 
+    private val notificationPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* user may keep notifications disabled */ }
+
     private val phonePermissionsLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { _ -> /* silent */ }
 
@@ -201,6 +204,12 @@ class MainActivity : AppCompatActivity(), GeminiLiveClient.Listener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
 
         findViewById<android.widget.Button>(R.id.chatButton).setOnClickListener {
             startActivity(Intent(this, ChatActivity::class.java))
