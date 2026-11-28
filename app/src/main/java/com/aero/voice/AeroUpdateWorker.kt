@@ -15,6 +15,7 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
@@ -24,35 +25,57 @@ class AeroUpdateWorker(appContext: Context, params: WorkerParameters) :
     override suspend fun doWork(): Result {
         return try {
             val request = Request.Builder()
-                .url("https://api.github.com/repos/Rdx690/Aero/releases/latest")
+                .url("https://api.github.com/repos/Rdx690/Aero/releases?per_page=30")
                 .header("Accept", "application/vnd.github+json")
                 .header("User-Agent", "Aero-Android-Updater")
                 .build()
-            val client = OkHttpClient.Builder().callTimeout(20, TimeUnit.SECONDS).build()
-            val json = client.newCall(request).execute().use { response ->
+            val client = OkHttpClient.Builder().callTimeout(25, TimeUnit.SECONDS).build()
+            val releases = client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) {
                     if (response.code >= 500 || response.code == 429) return Result.retry()
                     return Result.success()
                 }
-                JSONObject(response.body?.string() ?: return Result.retry())
+                JSONArray(response.body?.string() ?: return Result.retry())
             }
 
-            val tag = json.optString("tag_name")
-            val latestCode = Regex("^v1\\.0\\.(\\d+)$").matchEntire(tag)
-                ?.groupValues?.getOrNull(1)?.toIntOrNull() ?: return Result.success()
             val packageInfo = applicationContext.packageManager.getPackageInfo(applicationContext.packageName, 0)
-            val currentCode = if (Build.VERSION.SDK_INT >= 28) packageInfo.longVersionCode.toInt() else {
-                @Suppress("DEPRECATION") packageInfo.versionCode
-            }
-            if (latestCode <= currentCode) return Result.success()
+            val installedVersion = packageInfo.versionName ?: "0"
+            val installedNumber = Regex("^1\\.0\\.(\\d+)$").matchEntire(installedVersion)
+                ?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 0
 
-            val assets = json.optJSONArray("assets") ?: return Result.success()
+            var chosenRelease: JSONObject? = null
+            var chosenNumber = installedNumber
+            for (i in 0 until releases.length()) {
+                val release = releases.optJSONObject(i) ?: continue
+                if (release.optBoolean("draft") || release.optBoolean("prerelease")) continue
+                val number = Regex("^v1\\.0\\.(\\d+)$").matchEntire(release.optString("tag_name"))
+                    ?.groupValues?.getOrNull(1)?.toIntOrNull() ?: continue
+                if (number > chosenNumber) {
+                    val assets = release.optJSONArray("assets") ?: continue
+                    var hasVerifiedApk = false
+                    for (a in 0 until assets.length()) {
+                        val asset = assets.optJSONObject(a) ?: continue
+                        val name = asset.optString("name")
+                        val digest = asset.optString("digest")
+                        if (name.endsWith(".apk", ignoreCase = true) && digest.startsWith("sha256:")) {
+                            hasVerifiedApk = true
+                            break
+                        }
+                    }
+                    if (hasVerifiedApk) {
+                        chosenRelease = release
+                        chosenNumber = number
+                    }
+                }
+            }
+            val release = chosenRelease ?: return Result.success()
+            val tag = release.optString("tag_name")
+            val assets = release.optJSONArray("assets") ?: return Result.success()
             var apkUrl: String? = null
             var sha256: String? = null
             for (i in 0 until assets.length()) {
                 val asset = assets.optJSONObject(i) ?: continue
-                if (asset.optString("name").equals("app-release.apk", ignoreCase = true) ||
-                    asset.optString("name").endsWith(".apk", ignoreCase = true)) {
+                if (asset.optString("name").endsWith(".apk", ignoreCase = true)) {
                     val digest = asset.optString("digest")
                     if (digest.startsWith("sha256:")) {
                         apkUrl = asset.optString("browser_download_url")
@@ -65,11 +88,9 @@ class AeroUpdateWorker(appContext: Context, params: WorkerParameters) :
 
             val prefs = applicationContext.getSharedPreferences("aero_updates", Context.MODE_PRIVATE)
             if (prefs.getString("available_tag", null) == tag) return Result.success()
-            prefs.edit()
-                .putString("available_tag", tag)
+            prefs.edit().putString("available_tag", tag)
                 .putString("apk_url", apkUrl)
-                .putString("apk_sha256", sha256)
-                .apply()
+                .putString("apk_sha256", sha256).apply()
             showUpdateNotification(tag)
             Result.success()
         } catch (_: Exception) {
@@ -84,17 +105,13 @@ class AeroUpdateWorker(appContext: Context, params: WorkerParameters) :
         ) return
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= 26) {
-            manager.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "Aero updates", NotificationManager.IMPORTANCE_DEFAULT)
-            )
+            manager.createNotificationChannel(NotificationChannel(CHANNEL_ID, "Aero updates", NotificationManager.IMPORTANCE_DEFAULT))
         }
         val action = Intent(context, AeroUpdateReceiver::class.java).apply {
             this.action = AeroUpdateReceiver.ACTION_DOWNLOAD
         }
-        val pending = PendingIntent.getBroadcast(
-            context, 7101, action,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
+        val pending = PendingIntent.getBroadcast(context, 7101, action,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle("Aero update available")
@@ -106,7 +123,7 @@ class AeroUpdateWorker(appContext: Context, params: WorkerParameters) :
         try {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, notification)
         } catch (_: SecurityException) {
-            // Notifications can be disabled between the permission check and notify().
+            // Notification permission may change between checking and posting.
         }
     }
 
