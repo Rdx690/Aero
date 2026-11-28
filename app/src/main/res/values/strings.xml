@@ -50,9 +50,9 @@
     <string name="settings_wake_helper">Replace the default "wake up" with your own phrase.</string>
     <string name="key_visibility_desc">Show or hide API key</string>
     <string name="settings_back">Back</string>
-    <string name="settings_theme_label">Color theme</string>
+    <string name="settings_theme_label">Appearance</string>
     <string name="settings_mood_label">Mood</string>
-    <string name="theme_light">Light</string>
+    <string name="theme_light">Normal · Sky + White</string>
     <string name="theme_dark">Dark</string>
-    <string name="theme_system">System</string>
+    <string name="theme_system">System default</string>
 </resources>
