@@ -134,7 +134,16 @@ class ChatActivity : AppCompatActivity() {
         } else {
             status.text = "AI chat • Gemini text model"
             input.hint = "Ask Aero anything..."
-            addBubble("Aero", "Hey ${Prefs.userName(this).ifBlank { "there" }}! Main Aero hoon. Kya help karun?", false)
+            if (history.length() == 0) {
+                addBubble("Aero", "Hey ${Prefs.userName(this).ifBlank { "there" }}! Main Aero hoon. Kya help karun?", false)
+            } else {
+                for (i in 0 until history.length()) {
+                    val item = history.optJSONObject(i) ?: continue
+                    val role = item.optString("role")
+                    val text = item.optJSONArray("parts")?.optJSONObject(0)?.optString("text").orEmpty()
+                    if (text.isNotBlank()) addBubble(if (role == "user") Prefs.userName(this).ifBlank { "You" } else "Aero", text, role == "user")
+                }
+            }
         }
         val show = if (community) View.VISIBLE else View.GONE
         authRow.visibility = show
