@@ -59,7 +59,7 @@ class AeroUpdateReceiver : BroadcastReceiver() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(context, AeroUpdateWorker.CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle("Aero update downloaded")
             .setContentText("Tap Install to finish updating Aero.")
             .setAutoCancel(true)
