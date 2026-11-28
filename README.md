@@ -1,24 +1,27 @@
+<!-- Aero logo: custom SourajitVFX edition -->
 <p align="center">
-  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="Aero" width="128" height="128">
+  <img src="assets/aero-sourajitvfx.svg" alt="Aero by SourajitVFX" width="220">
 </p>
 
-<h1 align="center">Aero</h1>
+<h1 align="center">AERO · SOURAJITVFX EDITION</h1>
 
 <p align="center">
   <b>Your real-time, voice-to-voice AI assistant for Android.</b><br>
   Bol — aur Aero karega. Kaan par baat, screen pe control, aur yaad bhi rakhega.
 </p>
 
+<p align="center">
+  <b>Customized fork maintained by SourajitVFX</b> · Original upstream project by Kartik Sharma (SparkedIX)
+</p>
+
 ---
 
 ## 📥 Download
 
-This repository is **private**. The signed release APK is available from the
-[Releases](https://github.com/SPARKEDIX/Aero/releases) page of this repo
-(you need access to this repo).
+This is a public fork of the original Aero project. Check the
+[Releases](https://github.com/Rdx690/Aero/releases) page for builds published
+in this fork. If no release is listed, build the APK locally using the steps below.
 
-- APK: `Aero v1.1.0` — signed release build (arm64)
-- Install: download → tap → allow unknown sources → open
 - First run: onboarding asks for a **free Google AI Studio API key**
   (https://aistudio.google.com/app/apikey), tests it, then asks your name/hobbies.
 
@@ -34,6 +37,15 @@ follow-ups, and get spoken answers in **Hindi / Hinglish / English**.
 All core intelligence runs on-device + in the live model session; the app needs
 **no server** of its own for day-to-day use.
 
+### SourajitVFX personalization
+
+- Assistant name: **Aero**
+- Primary user's name: **Sourajit**
+- User / creator handle: **SourajitVFX**
+- Ask Aero: `Mera naam kya hai?` → Aero answers **Sourajit**.
+- Ask Aero: `Mera username kya hai?` → Aero answers **SourajitVFX**.
+- Say `Yaad rakho ...` to save additional personal facts on this phone.
+
 ---
 
 ## ⚡ Features
@@ -46,7 +58,7 @@ All core intelligence runs on-device + in the live model session; the app needs
   background and Aero announces results naturally mid-conversation.
 
 ### 🧠 Memory (on-device, no server)
-- `"Yaad rakho mera naam Kartik hai"` → saved forever, injected into every future session.
+- `"Yaad rakho mera naam Sourajit hai"` → saved on this phone and injected into future sessions.
 - `"Tujhe kya yaad hai"` → Aero tells you what it remembers.
 - `"Bhool jao …"` → removes memories.
 
@@ -95,12 +107,13 @@ All core intelligence runs on-device + in the live model session; the app needs
 
 ---
 
-## 🤝 Support
+## 🤝 Support & Credits
 
-- **GitHub Issues:** SPARKEDIX/Aero/issues
-- **Creator:** Kartik Sharma — AI engineer & full-stack developer
-- **YouTube:** [SparkedIX](https://www.youtube.com/@SparkedIX)
-- **Instagram:** [@iamsparkedix](https://instagram.com/iamsparkedix)
+- **Fork maintainer / customization:** SourajitVFX
+- **Fork repository:** [Rdx690/Aero](https://github.com/Rdx690/Aero)
+- **Original upstream project:** [SPARKEDIX/Aero](https://github.com/SPARKEDIX/Aero)
+- **Original creator:** Kartik Sharma (SparkedIX)
+- Preserve the upstream project's AGPL-3.0 license and attribution notices.
 
 ---
 
@@ -110,10 +123,11 @@ All core intelligence runs on-device + in the live model session; the app needs
 ./gradlew assembleRelease
 ```
 
-Signed release APK: `app/build/outputs/apk/release/app-release.apk`
+APK output: `app/build/outputs/apk/release/app-release.apk`
 
 ---
 
 <p align="center">
-  Made with ❤️ by <b>Kartik Sharma</b> (SparkedIX)
+  Customized with ❤️ by <b>SourajitVFX</b><br>
+  Based on the original Aero project by Kartik Sharma (SparkedIX)
 </p>
