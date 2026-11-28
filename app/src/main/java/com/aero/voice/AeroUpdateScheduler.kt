@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit
 
 object AeroUpdateScheduler {
     fun schedule(context: Context) {
-        val request = PeriodicWorkRequestBuilder<AeroUpdateWorker>(12, TimeUnit.HOURS)
+        val request = PeriodicWorkRequestBuilder<AeroUpdateWorker>(6, TimeUnit.HOURS)
             .setConstraints(
                 Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
             )
