@@ -25,10 +25,14 @@ import com.google.android.material.button.MaterialButton
 
 class SettingsActivity : AppCompatActivity() {
 
+    // Gemini prebuilt voices: female and male options are both available.
     private val voiceNames = arrayOf(
         "Achernar", "Vindemiatrix", "Sulafat", "Despina", "Leda",
         "Callirrhoe", "Autonoe", "Zephyr", "Aoede", "Laomedeia",
-        "Erinome", "Pulcherrima", "Gacrux", "Kore"
+        "Erinome", "Pulcherrima", "Gacrux", "Kore",
+        "Puck", "Charon", "Fenrir", "Orus", "Enceladus",
+        "Iapetus", "Umbriel", "Algieba", "Algenib", "Rasalgethi",
+        "Achird", "Zubenelgenubi", "Sadachbia", "Sadaltager"
     )
     private val voiceLabels = arrayOf(
         "Achernar — Soft female", "Vindemiatrix — Gentle female",
@@ -37,7 +41,14 @@ class SettingsActivity : AppCompatActivity() {
         "Autonoe — Bright female", "Zephyr — Bright female",
         "Aoede — Breezy female", "Laomedeia — Upbeat female",
         "Erinome — Clear female", "Pulcherrima — Forward female",
-        "Gacrux — Mature female", "Kore — Firm female"
+        "Gacrux — Mature female", "Kore — Firm female",
+        "Puck — Upbeat male", "Charon — Informative male",
+        "Fenrir — Excitable male", "Orus — Firm male",
+        "Enceladus — Breathy male", "Iapetus — Clear male",
+        "Umbriel — Easy-going male", "Algieba — Smooth male",
+        "Algenib — Gravelly male", "Rasalgethi — Informative male",
+        "Achird — Friendly male", "Zubenelgenubi — Casual male",
+        "Sadachbia — Lively male", "Sadaltager — Knowledgeable male"
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
