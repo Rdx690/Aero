@@ -202,6 +202,10 @@ class MainActivity : AppCompatActivity(), GeminiLiveClient.Listener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        findViewById<android.widget.Button>(R.id.chatButton).setOnClickListener {
+            startActivity(Intent(this, ChatActivity::class.java))
+        }
+
         orbView.setMood(Prefs.mood(this))
 
         findViewById<ImageView>(R.id.settingsButton).setOnClickListener {
