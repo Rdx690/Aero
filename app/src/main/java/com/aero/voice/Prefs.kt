@@ -21,7 +21,7 @@ object Prefs {
     const val THEME_SYSTEM = "system"
 
     const val DEFAULT_MODEL = "gemini-3.8-live"
-    const val DEFAULT_VOICE = "Kore"
+    const val DEFAULT_VOICE = "Achernar"
     const val DEFAULT_PROMPT = "You are a helpful voice assistant. Answer concisely and naturally. " + AeroIdentity.TEXT
     const val DEFAULT_WAKE_PHRASE = "wake up"
 
