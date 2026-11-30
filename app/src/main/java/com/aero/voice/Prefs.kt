@@ -20,7 +20,7 @@ object Prefs {
     const val THEME_DARK = "dark"
     const val THEME_SYSTEM = "system"
 
-    const val DEFAULT_MODEL = "gemini-3.8-live"
+    const val DEFAULT_MODEL = "gemini-3.1-flash-live-preview"
     const val DEFAULT_VOICE = "Achernar"
     const val DEFAULT_PROMPT = "You are a helpful voice assistant. Answer concisely and naturally. " + AeroIdentity.TEXT
     const val DEFAULT_WAKE_PHRASE = "wake up"
@@ -28,8 +28,16 @@ object Prefs {
     fun apiKey(ctx: Context): String? =
         ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY_API, null)
 
-    fun modelId(ctx: Context): String =
-        ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY_MODEL, DEFAULT_MODEL) ?: DEFAULT_MODEL
+    fun modelId(ctx: Context): String {
+        val prefs = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        val saved = prefs.getString(KEY_MODEL, null)
+        // Migrate installs that saved the affected Gemini 3.8 Live model.
+        if (saved.isNullOrBlank() || saved == "gemini-3.8-live") {
+            prefs.edit().putString(KEY_MODEL, DEFAULT_MODEL).apply()
+            return DEFAULT_MODEL
+        }
+        return saved
+    }
 
     fun voice(ctx: Context): String =
         ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(KEY_VOICE, DEFAULT_VOICE) ?: DEFAULT_VOICE
