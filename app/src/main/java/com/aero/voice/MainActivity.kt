@@ -181,7 +181,17 @@ class MainActivity : AppCompatActivity(), GeminiLiveClient.Listener {
     }
 
     private val permissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* silent */ }
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                startSession()
+            } else {
+                android.widget.Toast.makeText(
+                    this,
+                    "Microphone permission is required for Aero voice.",
+                    android.widget.Toast.LENGTH_LONG
+                ).show()
+            }
+        }
 
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* user may keep notifications disabled */ }
