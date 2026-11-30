@@ -22,8 +22,8 @@ import java.util.concurrent.TimeUnit
  * Supabase credentials are configured by the user in this screen.
  */
 class ChatActivity : AppCompatActivity() {
-    private val http = OkHttpClient.Builder().connectTimeout(12, TimeUnit.SECONDS)
-        .readTimeout(20, TimeUnit.SECONDS).build()
+    private val http = OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS)
+        .readTimeout(60, TimeUnit.SECONDS).writeTimeout(30, TimeUnit.SECONDS).build()
     private val jsonType = "application/json; charset=utf-8".toMediaType()
     private val handler = Handler(Looper.getMainLooper())
     private lateinit var root: LinearLayout
@@ -58,14 +58,21 @@ class ChatActivity : AppCompatActivity() {
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(12), dp(16), dp(12))
-            setBackgroundColor(Color.rgb(5, 9, 22))
+            background = android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TL_BR, intArrayOf(Color.rgb(7, 15, 34), Color.rgb(15, 23, 48), Color.rgb(28, 20, 54)))
+            setClipToPadding(false)
         }
         val header = TextView(this).apply {
-            text = "AERO CHAT  •  SOURAJITVFX"
-            textSize = 20f; setTextColor(Color.WHITE); typeface = Typeface.DEFAULT_BOLD
-            gravity = Gravity.CENTER; setPadding(0, dp(10), 0, dp(14))
+            text = "A E R O"
+            textSize = 25f; setTextColor(Color.WHITE); typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
+            gravity = Gravity.CENTER; setPadding(0, dp(16), 0, dp(4))
+        }
+        val subtitle = TextView(this).apply {
+            text = "YOUR PERSONAL AI  •  SOURAJITVFX"
+            textSize = 10f; letterSpacing = 0.16f; setTextColor(Color.rgb(139, 178, 226))
+            gravity = Gravity.CENTER; setPadding(0, 0, 0, dp(16))
         }
         root.addView(header)
+        root.addView(subtitle)
         val tabs = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val aiTab = tab("AI CHAT") { showMode(false) }
         val communityTab = tab("COMMUNITY") { showMode(true) }
@@ -99,7 +106,7 @@ class ChatActivity : AppCompatActivity() {
         input = EditText(this).apply {
             hint = "Message Aero..."; textSize = 15f; setTextColor(Color.WHITE)
             setHintTextColor(Color.GRAY); setPadding(dp(12), 0, dp(12), 0)
-            setBackgroundColor(Color.rgb(24, 31, 52))
+            background = rounded(Color.rgb(25, 35, 62), dp(18), Color.rgb(54, 76, 120))
         }
         sendRow.addView(input, LinearLayout.LayoutParams(0, dp(52), 1f))
         sendRow.addView(action("SEND") { sendMessage() }, LinearLayout.LayoutParams(dp(82), dp(52)))
@@ -120,10 +127,18 @@ class ChatActivity : AppCompatActivity() {
     }
     private fun action(label: String, click: () -> Unit) = Button(this).apply {
         text = label; textSize = 11f; setTextColor(Color.WHITE)
-        backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(35, 111, 220))
+        backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(77, 111, 255))
+        elevation = dp(3).toFloat()
         setOnClickListener { click() }
     }
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
+    private fun rounded(fill: Int, radius: Int, stroke: Int = Color.TRANSPARENT) =
+        android.graphics.drawable.GradientDrawable().apply {
+            setColor(fill)
+            cornerRadius = radius.toFloat()
+            if (stroke != Color.TRANSPARENT) setStroke(dp(1), stroke)
+        }
 
     private fun showMode(community: Boolean) {
         communityMode = community
@@ -220,13 +235,29 @@ class ChatActivity : AppCompatActivity() {
                     .put("contents", contents)
                     .put("generationConfig", JSONObject().put("temperature", 0.7).put("maxOutputTokens", 1200))
                 val req = Request.Builder()
-                    .url("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=$key")
+                    .url("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent")
+                    .addHeader("x-goog-api-key", key)
+                    .addHeader("Content-Type", "application/json")
                     .post(payload.toString().toRequestBody(jsonType)).build()
                 http.newCall(req).execute().use { response ->
                     val raw = response.body?.string().orEmpty()
-                    if (!response.isSuccessful) throw IllegalStateException(raw.take(300))
-                    val answer = JSONObject(raw).getJSONArray("candidates").getJSONObject(0)
-                        .getJSONObject("content").getJSONArray("parts").getJSONObject(0).optString("text")
+                    if (!response.isSuccessful) {
+                        val detail = try { JSONObject(raw).optJSONObject("error")?.optString("message").orEmpty() } catch (_: Exception) { raw.take(240) }
+                        throw IllegalStateException("Gemini ${response.code}: ${detail.ifBlank { "Request failed" }}")
+                    }
+                    val result = JSONObject(raw)
+                    val candidates = result.optJSONArray("candidates")
+                        ?: throw IllegalStateException(result.optJSONObject("promptFeedback")?.toString() ?: "Gemini returned no answer. Check API key and model access.")
+                    if (candidates.length() == 0) throw IllegalStateException("Gemini returned an empty answer.")
+                    val parts = candidates.optJSONObject(0)?.optJSONObject("content")?.optJSONArray("parts")
+                        ?: throw IllegalStateException("Gemini returned no text. Try again.")
+                    val answer = buildString {
+                        for (i in 0 until parts.length()) {
+                            val chunk = parts.optJSONObject(i)?.optString("text").orEmpty()
+                            if (chunk.isNotBlank()) { if (isNotEmpty()) append("\n"); append(chunk) }
+                        }
+                    }.trim()
+                    if (answer.isBlank()) throw IllegalStateException("Gemini returned no text. Check API key access.")
                     history.put(JSONObject().put("role", "user").put("parts", JSONArray().put(JSONObject().put("text", text))))
                     history.put(JSONObject().put("role", "model").put("parts", JSONArray().put(JSONObject().put("text", answer))))
                     while (history.length() > 20) history.remove(0)
@@ -285,7 +316,7 @@ class ChatActivity : AppCompatActivity() {
         val bubble = TextView(this).apply {
             this.text = "$who\n$text"; textSize = 14f; setTextColor(Color.WHITE)
             setPadding(dp(14), dp(10), dp(14), dp(10))
-            setBackgroundColor(if (mine) Color.rgb(30, 91, 168) else Color.rgb(31, 39, 62))
+            background = rounded(if (mine) Color.rgb(57, 91, 190) else Color.rgb(28, 39, 66), dp(20), if (mine) Color.rgb(104, 139, 255) else Color.rgb(65, 82, 125))
             gravity = if (mine) Gravity.END else Gravity.START
         }
         val row = LinearLayout(this).apply { gravity = if (mine) Gravity.END else Gravity.START; setPadding(0, dp(4), 0, dp(4)); this.tag = tag }
